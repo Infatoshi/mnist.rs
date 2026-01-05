@@ -1,0 +1,28 @@
+[package]
+name = "nn"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rand = "0.8.5"
+rayon = "1.8.1"
+ndarray = { version = "0.15", features = ["blas"] }
+blas-src = { version = "0.9", features = ["accelerate"] }
+accelerate-src = "0.3.2"
+blas = "0.23.0"
+wide = "0.7.13"
+
+[features]
+portable_simd = []
+
+# Enable some optimizations for release builds
+[profile.release]
+opt-level = 3
+target-cpu = "native"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[[bin]]
+name = "matmul_test"
+path = "src/matmul_test.rs"
